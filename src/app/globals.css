@@ -1,26 +1,206 @@
 @import "tailwindcss";
 
+/* ============================================
+   FEAST - Cinematic Landing Page Styles
+   A calm, magical, hyper-minimal experience
+   ============================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Warm, inviting color palette */
+  --background: #FAFAF8;
+  --foreground: #1A1A18;
+  --accent: #E67E22;
+  --accent-soft: #F5D0A9;
+  --muted: #6B6B68;
+  --card-bg: #FFFFFF;
+  --gradient-warm: linear-gradient(135deg, #FEF9F3 0%, #FCF4E8 50%, #FAF0E1 100%);
+  --gradient-glow: radial-gradient(ellipse at center, rgba(230, 126, 34, 0.15) 0%, transparent 70%);
+  --gradient-hero: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(230, 126, 34, 0.08) 0%, transparent 50%);
+
+  /* Typography scale */
+  --font-display: 'Geist', system-ui, sans-serif;
+  --font-body: 'Geist', system-ui, sans-serif;
+
+  /* Spacing */
+  --section-padding: clamp(4rem, 12vw, 10rem);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Selection styling */
+::selection {
+  background: var(--accent-soft);
+  color: var(--foreground);
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+  transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(26, 26, 24, 0.15);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(26, 26, 24, 0.25);
+}
+
+/* Gradient text utility */
+.gradient-text {
+  background: linear-gradient(135deg, #E67E22 0%, #D35400 50%, #C0392B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Subtle grain overlay for texture */
+.grain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Magnetic button base styles */
+.magnetic-button {
+  position: relative;
+  cursor: pointer;
+  transform-style: preserve-3d;
+}
+
+/* Glow effect behind elements */
+.glow-effect {
+  position: absolute;
+  width: 150%;
+  height: 150%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--gradient-glow);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  filter: blur(40px);
+}
+
+.magnetic-button:hover .glow-effect {
+  opacity: 1;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(2deg);
+  }
+}
+
+@keyframes float-reverse {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(20px) rotate(-2deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Glass morphism cards */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.04),
+    0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+/* Horizontal scroll section */
+.horizontal-scroll-section {
+  overflow-x: hidden;
+}
+
+/* Story cards */
+.story-card {
+  min-width: 400px;
+  max-width: 400px;
+}
+
+@media (max-width: 640px) {
+  .story-card {
+    min-width: 320px;
+    max-width: 320px;
+  }
+}
+
+/* UI Preview floating pieces */
+.ui-piece {
+  box-shadow:
+    0 25px 50px -12px rgba(0, 0, 0, 0.08),
+    0 12px 24px -8px rgba(0, 0, 0, 0.04);
+}
+
+/* Line gradient for section dividers */
+.gradient-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(26, 26, 24, 0.1) 50%, transparent 100%);
 }
